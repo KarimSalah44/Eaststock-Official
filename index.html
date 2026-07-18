@@ -10,14 +10,12 @@
     <meta property="og:description" content="أكبر مراكز الطباعة والدعاية في مصر. بنقدم أقل سعر وأعلى جودة وأسرع تنفيذ من مصانعنا مباشرة.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://iili.io/C7eisiQ.jpg">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com">
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <script>
         tailwind.config = {
             theme: {
@@ -50,7 +48,6 @@
             position: relative;
             min-height: 100vh;
         }
-
         /* ===== WATERMARK BACKGROUND: شفافية الصفحة مع لوجو ثابت ===== */
         .watermark-container {
             position: fixed;
@@ -83,13 +80,11 @@
                 opacity: 0.09;
             }
         }
-
         /* المحتوى فوق العلامة المائية */
         .site-content {
             position: relative;
             z-index: 1;
         }
-
         /* ===== شريط الأخبار العلوي المتحرك ===== */
         .topbar-ticker-wrap {
             width: 100%;
@@ -97,10 +92,9 @@
         .topbar-ticker-track {
             display: flex;
             width: max-content;
-            animation: topbarScroll 32s linear infinite;
-        }
-        .topbar-ticker-wrap:hover .topbar-ticker-track {
-            animation-play-state: paused;
+            will-change: transform;
+            /* الحركة يتم التحكم بها عبر JavaScript (requestAnimationFrame)
+               لضمان سيولة تامة بدون أي فراغ أو قفزة عند إعادة التكرار */
         }
         .topbar-ticker-group {
             display: flex;
@@ -109,19 +103,16 @@
             padding-left: 18px;
             white-space: nowrap;
         }
-        @keyframes topbarScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
         @media (prefers-reduced-motion: reduce) {
-            .topbar-ticker-track { animation: none; }
+            .topbar-ticker-track { transform: none !important; }
         }
-
         /* ===== بانر التقنيات المتحرك أسفل صورة الهيرو ===== */
         .tech-ticker-track {
             display: flex;
             width: max-content;
-            animation: techScroll 22s linear infinite;
+            will-change: transform;
+            /* الحركة يتم التحكم بها عبر JavaScript (requestAnimationFrame)
+               لضمان سيولة تامة بدون أي فراغ أو قفزة عند إعادة التكرار */
         }
         .tech-ticker-group {
             display: flex;
@@ -141,22 +132,21 @@
             font-weight: 700;
             padding: 8px 16px;
             border-radius: 999px;
+            transition: transform 0.25s ease, background 0.25s ease;
         }
-        @keyframes techScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        .tech-chip:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-2px);
         }
         @media (prefers-reduced-motion: reduce) {
-            .tech-ticker-track { animation: none; }
+            .tech-ticker-track { transform: none !important; }
         }
-
         /* ===== GLASS EFFECT للنافبار ===== */
         .glass-nav {
             background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
-
         /* ===== الخط الأحمر الموحد تحت العناوين ===== */
         .section-underline {
             display: block;
@@ -169,7 +159,6 @@
         .section-underline.right-aligned {
             margin: 12px 0 0;
         }
-
         /* ===== شبكة صور 1:1 — بينتو على الديسكتوب، شبكة موحدة على الموبايل ===== */
         .portfolio-grid-1x1 {
             display: grid;
@@ -233,7 +222,6 @@
             font-weight: 700;
             line-height: 1.3;
         }
-
         @media (max-width: 1023px) {
             .portfolio-grid-1x1 {
                 grid-template-columns: repeat(3, 1fr);
@@ -256,7 +244,6 @@
                 font-size: 11px;
             }
         }
-
         /* ===== خدمة كارد ===== */
         .svc-card {
             background: #fff;
@@ -287,10 +274,8 @@
         .svc-card:hover .svc-icon-circle {
             transform: scale(1.08);
         }
-
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
         /* ===== سلايدر صور آراء العملاء (سكرول أفقي) ===== */
         .review-scroll-row {
             display: flex;
@@ -335,7 +320,6 @@
                 width: 280px;
             }
         }
-
         /* ===== أكورديون مواعيد الفرع ===== */
         .branch-hours-toggle {
             width: 100%;
@@ -372,7 +356,121 @@
         .branch-hours-panel .hours-row {
             padding: 8px 4px;
         }
-
+        /* ===== كتالوج المنتجات (Modal) ===== */
+        #products-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 24px 16px;
+            overflow-y: auto;
+        }
+        #products-modal.flex { display: flex; }
+        #products-modal-content {
+            background: #fff;
+            border-radius: 20px;
+            max-width: 1100px;
+            width: 100%;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .product-card {
+            background: #fff;
+            border: 1px solid #eaeaea;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 36px rgba(0,0,0,0.1);
+            border-color: #ccc;
+        }
+        .product-card .product-img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #efefef;
+        }
+        .product-card .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.06);
+        }
+        .product-price-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #111;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .product-card .product-body {
+            padding: 16px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .product-order-btn {
+            margin-top: auto;
+            width: 100%;
+            background: #25D366;
+            color: #fff;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 11px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.25s ease, transform 0.2s ease;
+        }
+        .product-order-btn:hover {
+            background: #1fb955;
+            transform: translateY(-2px);
+        }
+        .cat-filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f2f2f2;
+            color: #333;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 15px;
+            border-radius: 999px;
+            border: 1px solid #e5e5e5;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .cat-filter-chip:hover {
+            background: #e8e8e8;
+        }
+        .cat-filter-chip.active {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
         /* ===== فرع كارد ===== */
         .branch-card {
             background: #fff;
@@ -385,7 +483,6 @@
             transform: translateY(-5px);
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
         }
-
         /* ===== مواعيد العمل ===== */
         .hours-row {
             display: flex;
@@ -417,7 +514,6 @@
             display: inline-block;
             margin-left: 8px;
         }
-
         /* ===== سلايدر الموبايل (القائمة الجانبية) ===== */
         #mobile-drawer {
             position: fixed;
@@ -470,7 +566,6 @@
             color: #111;
             font-size: 15px;
         }
-
         /* ===== سكرول ريفيل ===== */
         .reveal {
             opacity: 0;
@@ -481,40 +576,69 @@
             opacity: 1;
             transform: translateY(0);
         }
-
         /* ===== Lightbox ===== */
         #lightbox {
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.94);
             z-index: 99;
-            display: none;
+            display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
         #lightbox.active {
-            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
         }
         #lightbox img {
             max-height: 78vh;
             max-width: 92vw;
             object-fit: contain;
             border-radius: 8px;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #lightbox.active img {
+            transform: scale(1);
+        }
+        /* تلميح بصري بأن الصورة قابلة للتكبير */
+        .product-img-wrap {
+            cursor: zoom-in;
+        }
+        .product-img-wrap::after {
+            content: '\f00e';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: transparent;
+            background: rgba(0, 0, 0, 0);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        .product-img-wrap:hover::after {
+            background: rgba(0, 0, 0, 0.28);
+            color: #fff;
         }
     </style>
 </head>
 <body class="antialiased text-darkText">
-
     <!-- ========== WATERMARK: لوجو ثابت في الخلفية ========== -->
     <div class="watermark-container" aria-hidden="true">
-        <img referrerpolicy="no-referrer" src="https://iili.io/C1sejLu.jpg" alt="علامة مائية - شعار برنت شوب" />
+        <img referrerpolicy="no-referrer" src="https://iili.io/C1sejLu.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23111111%22/%3E%3Ctext x=%2260%22 y=%2272%22 font-size=%2242%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22%3EPS%3C/text%3E%3C/svg%3E';" alt="علامة مائية - شعار برنت شوب" />
     </div>
-
     <!-- ========== كل المحتوى فوق العلامة المائية ========== -->
     <div class="site-content">
-
         <!-- TOP BAR: شريط متحرك مستمر -->
         <div class="bg-darkPrimary text-gray-400 text-xs py-2 border-b border-gray-800 overflow-hidden topbar-ticker-wrap">
             <div class="topbar-ticker-track">
@@ -548,14 +672,12 @@
                 </div>
             </div>
         </div>
-
         <!-- NAVBAR -->
         <header id="main-header" class="sticky top-0 z-40 glass-nav border-b border-gray-200/60 transition-all duration-300">
             <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-
                 <!-- لوجو -->
                 <div class="flex items-center gap-3">
-                    <img referrerpolicy="no-referrer" src="https://iili.io/C1sejLu.jpg" alt="برنت شوب لوجو"
+                    <img referrerpolicy="no-referrer" src="https://iili.io/C1sejLu.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23111111%22/%3E%3Ctext x=%2260%22 y=%2272%22 font-size=%2242%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22%3EPS%3C/text%3E%3C/svg%3E';" alt="برنت شوب لوجو"
                     class="w-11 h-11 object-contain rounded-lg border border-gray-200 bg-white p-0.5"
                     loading="eager" />
                     <div>
@@ -563,20 +685,23 @@
                         <span class="text-[10px] text-gray-500 font-bold tracking-[0.22em] block text-right mt-0.5 uppercase">Creative Printing</span>
                     </div>
                 </div>
-
                 <!-- روابط سطح المكتب -->
                 <nav class="hidden lg:flex items-center gap-7 font-semibold text-sm text-gray-700">
                     <a href="#" class="hover:text-black transition-colors">الرئيسية</a>
                     <a href="#services" class="hover:text-black transition-colors">خدماتنا</a>
                     <a href="#portfolio" class="hover:text-black transition-colors">كتالوج أعمالنا</a>
+                    <button onclick="openProductsModal()" class="hover:text-black transition-colors">منتجاتنا</button>
                     <a href="#reviews" class="hover:text-black transition-colors">آراء العملاء</a>
                     <a href="#branches" class="hover:text-black transition-colors">فروعنا</a>
                     <a href="#about" class="hover:text-black transition-colors">من نحن</a>
                 </nav>
-
                 <!-- أزرار -->
                 <div class="flex items-center gap-3">
-                    <button onclick="openOrderModal()"
+                    <button onclick="openProductsModal()"
+                    class="hidden md:flex items-center gap-2 bg-white hover:bg-gray-100 text-darkPrimary font-bold px-5 py-2.5 rounded-lg border-2 border-darkPrimary shadow-sm hover:shadow-md transition-all duration-300 text-sm">
+                    <i class="fas fa-boxes-stacked text-xs"></i> منتجاتنا
+                </button>
+                <button onclick="openOrderModal()"
                     class="hidden md:block bg-black hover:bg-gray-800 text-white font-bold px-5 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 text-sm">
                     اطلب الآن
                 </button>
@@ -585,9 +710,7 @@
                 </button>
             </div>
         </div>
-
 </header>
-
 <!-- ====== HERO SECTION ====== -->
 <section class="relative bg-darkPrimary text-white overflow-hidden py-20 lg:py-28">
     <div class="absolute top-1/4 right-1/4 w-[300px] h-[300px] bg-gray-700/20 rounded-full blur-[100px] pointer-events-none"></div>
@@ -610,7 +733,7 @@
                 class="bg-white hover:bg-gray-100 text-black font-extrabold px-8 py-4 rounded-xl shadow-[0_10px_30px_rgba(255,255,255,0.12)] hover:shadow-[0_14px_36px_rgba(255,255,255,0.18)] hover:-translate-y-0.5 transition-all duration-300 text-base flex items-center gap-2">
                 اطلب شغلك دلوقتي <i class="fas fa-chevron-left"></i>
             </button>
-            <a href="#services"
+            <a href="#portfolio"
             class="border border-gray-600 bg-transparent hover:bg-white/10 hover:border-gray-400 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 text-base">
             كتالوج الخدمات
         </a>
@@ -624,19 +747,12 @@
                 <div class="text-xs text-gray-400 mt-1">+2000 عميل حقيقي</div>
             </div>
         </div>
-        <div class="flex items-center gap-3.5 bg-darkSecondary/60 border border-gray-800 px-5 py-4 rounded-xl">
-            <div class="text-white text-2xl leading-none"><i class="fas fa-industry"></i></div>
-            <div>
-                <div class="font-extrabold text-white text-sm">3 فروع ومصانع</div>
-                <div class="text-xs text-gray-400 mt-1">إنتاج مباشر بدون وسيط</div>
-            </div>
-        </div>
     </div>
 </div>
 <!-- صورة Hero -->
 <div class="lg:col-span-5 relative">
     <div class="relative w-full aspect-square max-w-[420px] mx-auto overflow-hidden rounded-2xl shadow-2xl border-2 border-gray-700 bg-darkSecondary flex items-center justify-center p-2">
-        <img src="https://iili.io/C1sejLu.jpg"
+        <img src="https://iili.io/C1sejLu.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23111111%22/%3E%3Ctext x=%2260%22 y=%2272%22 font-size=%2242%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22%3EPS%3C/text%3E%3C/svg%3E';"
         alt="برنت شوب - طباعة حديثة"
         class="w-full h-full object-cover rounded-xl opacity-80 hover:scale-105 transition-transform duration-700" />
     </div>
@@ -664,7 +780,6 @@
 </div>
 </div>
 </section>
-
 <!-- ====== SERVICES ====== -->
 <section id="services" class="py-20 lg:py-28 bg-white relative">
     <div class="max-w-7xl mx-auto px-4">
@@ -711,7 +826,6 @@
         </div>
     </div>
 </section>
-
 <!-- ====== PORTFOLIO 1:1 ====== -->
 <section id="portfolio" class="py-20 bg-[#0b0c10] relative overflow-hidden">
     <div class="absolute top-0 left-1/4 w-[350px] h-[350px] bg-gray-700/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -719,7 +833,7 @@
         <div class="flex flex-col md:flex-row justify-between items-end gap-4">
             <div class="text-center md:text-right w-full md:w-auto">
                 <span class="inline-block bg-white/10 text-gray-300 font-bold text-sm px-4 py-1.5 rounded-full">شغلنا</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mt-3 text-white">كتالوج من <span class="underline decoration-gray-500 decoration-4 underline-offset-4">شغلنا</span></h2>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-3 text-white">كتالوج من <span class="underline decoration-gray-500 decoration-4 underline-offset-1">شغلنا</span></h2>
                 <span class="section-underline right-aligned" style="background:#fff;"></span>
             </div>
             <p class="text-gray-400 text-sm max-w-sm text-center md:text-right leading-relaxed">مجموعة مختارة من مشاريعنا الأخيرة التي نفّذناها لعملائنا الكرام</p>
@@ -727,56 +841,56 @@
         <!-- Grid 1:1 فقط -->
         <div class="portfolio-grid-1x1">
             <!-- 8 عناصر كلها 1:1 -->
-            <div class="pf-item-1x1 reveal" onclick="openLightbox('https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?w=600&q=80','لافتة محل تجاري','لافتات')">
+            <div class="pf-item-1x1 reveal" onclick="openProductsModal('لافتات')">
                 <img src="https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?w=600&q=80" alt="لافتة محل تجاري" loading="lazy" />
                 <div class="pf-overlay-1x1">
                     <span class="pf-tag-sm">لافتات</span>
                     <div class="pf-title-sm">لافتة محل تجاري</div>
                 </div>
             </div>
-            <div class="pf-item-1x1 pf-large reveal" onclick="openLightbox('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80','زجاجات حرارية بحفر ليزر','حفر ليزر')">
+            <div class="pf-item-1x1 pf-large reveal" onclick="openProductsModal('حفر ليزر')">
                 <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="زجاجات حرارية" loading="lazy" />
                 <div class="pf-overlay-1x1">
                     <span class="pf-tag-sm">حفر ليزر</span>
                     <div class="pf-title-sm">زجاجات حرارية بحفر ليزر</div>
                 </div>
             </div>
-            <div class="pf-item-1x1 reveal" onclick="openLightbox('https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&q=80','درع كريستال إهداء فاخر','دروع')">
+            <div class="pf-item-1x1 reveal" onclick="openProductsModal('دروع')">
                 <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&q=80" alt="درع كريستال" loading="lazy" />
                 <div class="pf-overlay-1x1">
                     <span class="pf-tag-sm">دروع</span>
                     <div class="pf-title-sm">درع كريستال إهداء فاخر</div>
                 </div>
             </div>
-            <div class="pf-item-1x1 reveal" onclick="openLightbox('https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80','هدايا دعائية للشركات','هدايا')">
+            <div class="pf-item-1x1 reveal" onclick="openProductsModal('هدايا')">
                 <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80" alt="هدايا دعائية" loading="lazy" />
                 <div class="pf-overlay-1x1">
                     <span class="pf-tag-sm">هدايا</span>
                     <div class="pf-title-sm">هدايا دعائية للشركات</div>
                 </div>
             </div>
-            <div class="pf-item-1x1 reveal" onclick="openLightbox('https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=600&q=80','كروت أعمال فاخرة','كروت')">
+            <div class="pf-item-1x1 reveal" onclick="openProductsModal('كروت')">
                 <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=600&q=80" alt="كروت أعمال" loading="lazy" />
                 <div class="pf-overlay-1x1">
                     <span class="pf-tag-sm">كروت</span>
                     <div class="pf-title-sm">كروت أعمال فاخرة</div>
                 </div>
             </div>
-            <div class="pf-item-1x1 pf-large reveal" onclick="openLightbox('https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80','لوحة أكريليك مجسمة','أكريليك')">
+            <div class="pf-item-1x1 pf-large reveal" onclick="openProductsModal('أكريليك')">
                 <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80" alt="لوحة أكريليك" loading="lazy" />
                 <div class="pf-overlay-1x1">
                     <span class="pf-tag-sm">أكريليك</span>
                     <div class="pf-title-sm">لوحة أكريليك مجسمة</div>
                 </div>
             </div>
-            <div class="pf-item-1x1 reveal" onclick="openLightbox('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&q=80','درع خشب محفور ليزر','خشب')">
+            <div class="pf-item-1x1 reveal" onclick="openProductsModal('خشب')">
                 <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&q=80" alt="درع خشب" loading="lazy" />
                 <div class="pf-overlay-1x1">
                     <span class="pf-tag-sm">خشب</span>
                     <div class="pf-title-sm">درع خشب محفور ليزر</div>
                 </div>
             </div>
-            <div class="pf-item-1x1 reveal" onclick="openLightbox('https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=600&q=80','هوية شركة متكاملة','هوية')">
+            <div class="pf-item-1x1 reveal" onclick="openProductsModal('هوية')">
                 <img src="https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=600&q=80" alt="هوية شركة متكاملة" loading="lazy" />
                 <div class="pf-overlay-1x1">
                     <span class="pf-tag-sm">هوية</span>
@@ -792,7 +906,6 @@
     </div>
 </div>
 </section>
-
 <!-- ====== REVIEWS ====== -->
 <section id="reviews" class="py-20 lg:py-28 bg-lightBg relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4">
@@ -806,7 +919,6 @@
                 <span class="text-gray-400 text-sm font-medium">(متوسط تقييم العملاء)</span>
             </div>
         </div>
-
         <!--
             قسم صور آراء العملاء: كل صورة أدناه هي "لقطة شاشة" تقييم من عميل — سلايدر أفقي.
             لإضافة صورة تقييم جديدة، فقط استبدل قيمة src بلينك صورتك، وغيّر النص داخل onclick بنفس اللينك.
@@ -837,7 +949,6 @@
         </div>
     </div>
 </section>
-
 <!-- ====== BRANCHES ====== -->
 <section id="branches" class="py-20 bg-lightBg">
     <div class="max-w-7xl mx-auto px-4">
@@ -948,7 +1059,6 @@
     </div>
 </div>
 </section>
-
 <!-- ====== BOTTOM TRUST BAR ====== -->
 <section class="bg-darkPrimary text-white py-16 overflow-hidden relative">
     <div class="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent pointer-events-none"></div>
@@ -979,14 +1089,13 @@
         </div>
     </div>
 </section>
-
 <!-- ====== FOOTER ====== -->
 <footer id="about" class="bg-[#0b0c10] text-gray-400 pt-16 pb-8 border-t border-gray-900">
     <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
         <!-- كول 1 -->
         <div class="space-y-4 text-right">
             <div class="flex items-center gap-3">
-                <img referrerpolicy="no-referrer" src="https://iili.io/C7eisiQ.jpg" alt="لوجو" class="w-10 h-10 object-contain rounded-lg border border-gray-700 bg-white p-0.5" />
+                <img referrerpolicy="no-referrer" src="https://iili.io/C7eisiQ.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23111111%22/%3E%3Ctext x=%2260%22 y=%2272%22 font-size=%2242%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22%3EPS%3C/text%3E%3C/svg%3E';" alt="لوجو" class="w-10 h-10 object-contain rounded-lg border border-gray-700 bg-white p-0.5" />
                 <span class="text-xl font-black tracking-wider text-white">PRINT SHOP</span>
             </div>
             <p class="text-sm leading-relaxed text-gray-500">الوجهة الأولى للمطبوعات والهدايا الدعائية في مصر. دقة، سرعة، وتميز في كل تفصيلة.</p>
@@ -1034,7 +1143,6 @@
         <p class="flex items-center gap-2"><span>صنع بكل حب لدعم الشركات والمؤسسات المصرية</span> <i class="fas fa-heart text-red-500 text-[10px]"></i></p>
     </div>
 </footer>
-
 <!-- ====== LIGHTBOX ====== -->
 <div id="lightbox">
     <button onclick="closeLightbox()" class="absolute top-5 left-5 text-white hover:text-gray-300 text-3xl focus:outline-none transition-colors" aria-label="إغلاق">
@@ -1046,13 +1154,12 @@
         <h3 id="lightbox-title" class="text-white text-lg font-bold"></h3>
     </div>
 </div>
-
 <!-- ====== ORDER MODAL ====== -->
 <div id="order-modal" class="fixed inset-0 bg-black/65 z-50 hidden justify-center items-center p-4 backdrop-blur-sm">
     <div id="order-modal-content" class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100 transform scale-95 opacity-0 transition-all duration-300">
         <div class="bg-darkPrimary text-white px-6 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <img referrerpolicy="no-referrer" src="https://iili.io/C7eisiQ.jpg" alt="لوجو" class="w-8 h-8 object-contain rounded bg-white p-0.5" />
+                <img referrerpolicy="no-referrer" src="https://iili.io/C7eisiQ.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23111111%22/%3E%3Ctext x=%2260%22 y=%2272%22 font-size=%2242%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22%3EPS%3C/text%3E%3C/svg%3E';" alt="لوجو" class="w-8 h-8 object-contain rounded bg-white p-0.5" />
                 <h3 class="font-bold">تقديم طلب طباعة أو استفسار</h3>
             </div>
             <button onclick="closeOrderModal()" class="text-white hover:text-gray-300 text-xl focus:outline-none transition-colors"><i class="fas fa-times"></i></button>
@@ -1085,7 +1192,25 @@
         </form>
     </div>
 </div>
-
+<!-- ====== PRODUCTS CATALOG MODAL ====== -->
+<div id="products-modal">
+    <div id="products-modal-content" class="transform scale-95 opacity-0 transition-all duration-300">
+        <div class="bg-darkPrimary text-white px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+            <div class="flex items-center gap-3">
+                <img referrerpolicy="no-referrer" src="https://iili.io/C7eisiQ.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23111111%22/%3E%3Ctext x=%2260%22 y=%2272%22 font-size=%2242%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22%3EPS%3C/text%3E%3C/svg%3E';" alt="لوجو" class="w-8 h-8 object-contain rounded bg-white p-0.5" />
+                <div>
+                    <h3 id="products-modal-title" class="font-bold leading-none">منتجاتنا</h3>
+                    <span id="products-modal-subtitle" class="text-[11px] text-gray-400">اختر المنتج واطلبه مباشرة عبر واتساب</span>
+                </div>
+            </div>
+            <button onclick="closeProductsModal()" class="text-white hover:text-gray-300 text-xl focus:outline-none transition-colors" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="px-5 sm:px-7 pt-4 flex flex-wrap gap-2" id="products-modal-filters"></div>
+        <div class="p-5 sm:p-7 max-h-[70vh] overflow-y-auto">
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+    </div>
+</div>
 <!-- ====== WHATSAPP FAB ====== -->
 <a href="https://wa.me/201080118088" target="_blank" rel="noopener noreferrer"
 class="fixed bottom-6 left-6 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full hover:scale-110 active:scale-95 transition-all duration-300 shadow-[0_8px_24px_rgba(37,211,102,0.45)]"
@@ -1093,9 +1218,7 @@ aria-label="تواصل معنا عبر واتساب">
 <span class="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-60 animate-ping"></span>
 <i class="fab fa-whatsapp text-2xl relative z-10"></i>
 </a>
-
 </div><!-- نهاية .site-content -->
-
 <!-- ====== القائمة الجانبية للموبايل (خارج أي سياق تكديس) ====== -->
 <div id="drawer-overlay"></div>
 <div id="mobile-drawer">
@@ -1109,21 +1232,20 @@ aria-label="تواصل معنا عبر واتساب">
                 <span class="text-sm font-black text-white block">PRINT SHOP</span>
                 <span class="text-[9px] text-gray-400 font-bold tracking-[0.18em] uppercase">Creative Printing</span>
             </div>
-            <img referrerpolicy="no-referrer" src="https://iili.io/C1sejLu.jpg" alt="لوجو" class="w-10 h-10 object-contain rounded-lg bg-white p-0.5" />
+            <img referrerpolicy="no-referrer" src="https://iili.io/C1sejLu.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23111111%22/%3E%3Ctext x=%2260%22 y=%2272%22 font-size=%2242%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22%3EPS%3C/text%3E%3C/svg%3E';" alt="لوجو" class="w-10 h-10 object-contain rounded-lg bg-white p-0.5" />
         </div>
     </div>
-
     <div class="flex-1 overflow-y-auto">
         <!-- روابط التنقل -->
         <nav class="flex flex-col pt-2">
             <a href="#" class="drawer-link"><i class="fas fa-home"></i> الرئيسية</a>
             <a href="#services" class="drawer-link"><i class="fas fa-print"></i> خدماتنا</a>
             <a href="#portfolio" class="drawer-link"><i class="fas fa-images"></i> كتالوج أعمالنا</a>
+            <button onclick="openProductsModal()" class="drawer-link w-full text-right"><i class="fas fa-boxes-stacked"></i> منتجاتنا</button>
             <a href="#reviews" class="drawer-link"><i class="fas fa-star"></i> آراء العملاء</a>
             <a href="#branches" class="drawer-link"><i class="fas fa-map-marker-alt"></i> فروعنا</a>
             <a href="#about" class="drawer-link"><i class="fas fa-info-circle"></i> من نحن</a>
         </nav>
-
         <!-- تواصل سريع -->
         <div class="px-5 py-4 border-t border-gray-100">
             <span class="text-[11px] font-bold text-gray-400 uppercase tracking-widest block mb-3">تواصل سريع</span>
@@ -1138,7 +1260,6 @@ aria-label="تواصل معنا عبر واتساب">
                 </a>
             </div>
         </div>
-
         <!-- مواعيد العمل -->
         <div class="px-5 py-4 border-t border-gray-100">
             <span class="text-[11px] font-bold text-gray-400 uppercase tracking-widest block mb-3">مواعيد العمل</span>
@@ -1152,7 +1273,6 @@ aria-label="تواصل معنا عبر واتساب">
             </div>
         </div>
     </div>
-
     <!-- CTA داخل الدرج -->
     <div class="px-5 py-4 border-t border-gray-100">
         <button onclick="openOrderModal()"
@@ -1169,8 +1289,6 @@ aria-label="تواصل معنا عبر واتساب">
 </div>
 <p class="text-center text-xs text-gray-400 pb-4">© 2026 PRINT SHOP</p>
 </div>
-
-
 <!-- ========== SCRIPTS ========== -->
 <script>
     // ===== القائمة الجانبية =====
@@ -1178,36 +1296,30 @@ aria-label="تواصل معنا عبر واتساب">
     const drawerClose = document.getElementById('drawer-close');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const drawerOverlay = document.getElementById('drawer-overlay');
-
     function openDrawer() {
         mobileDrawer.classList.add('open');
         drawerOverlay.classList.add('show');
         document.body.style.overflow = 'hidden';
     }
-
     function closeDrawer() {
         mobileDrawer.classList.remove('open');
         drawerOverlay.classList.remove('show');
         document.body.style.overflow = '';
     }
-
     menuToggle.addEventListener('click', openDrawer);
     drawerClose.addEventListener('click', closeDrawer);
     drawerOverlay.addEventListener('click', closeDrawer);
-
     // إغلاق الدرج عند الضغط على أي رابط داخله
     document.querySelectorAll('#mobile-drawer .drawer-link, #mobile-drawer button').forEach(el => {
         el.addEventListener('click', () => {
             setTimeout(closeDrawer, 150);
         });
     });
-
     // ===== Lightbox =====
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxTitle = document.getElementById('lightbox-title');
     const lightboxTag = document.getElementById('lightbox-tag');
-
     function openLightbox(imgSrc, title, tag) {
         lightboxImg.src = imgSrc;
         lightboxTitle.textContent = title;
@@ -1215,10 +1327,13 @@ aria-label="تواصل معنا عبر واتساب">
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
-
     function closeLightbox() {
         lightbox.classList.remove('active');
-        document.body.style.overflow = '';
+        // لو الصورة اتفتحت من جوه مودال تاني (زي كتالوج المنتجات) خليه يفضل قافل السكرول
+        const otherModalOpen =
+            (typeof productsModal !== 'undefined' && productsModal && productsModal.classList.contains('flex')) ||
+            (typeof orderModal !== 'undefined' && orderModal && orderModal.classList.contains('flex'));
+        document.body.style.overflow = otherModalOpen ? 'hidden' : '';
     }
     lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) closeLightbox();
@@ -1226,7 +1341,6 @@ aria-label="تواصل معنا عبر واتساب">
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeLightbox();
     });
-
     // ===== أكورديون مواعيد كل فرع =====
     function toggleBranchHours(btn) {
         const panel = btn.nextElementSibling;
@@ -1243,11 +1357,9 @@ aria-label="تواصل معنا عبر واتساب">
         btn.classList.toggle('open', !isOpen);
         btn.setAttribute('aria-expanded', String(!isOpen));
     }
-
     // ===== Order Modal =====
     const orderModal = document.getElementById('order-modal');
     const orderModalContent = document.getElementById('order-modal-content');
-
     function openOrderModal() {
         orderModal.classList.remove('hidden');
         orderModal.classList.add('flex');
@@ -1257,7 +1369,6 @@ aria-label="تواصل معنا عبر واتساب">
         }, 50);
         document.body.style.overflow = 'hidden';
     }
-
     function closeOrderModal() {
         orderModalContent.classList.remove('scale-100', 'opacity-100');
         orderModalContent.classList.add('scale-95', 'opacity-0');
@@ -1270,7 +1381,6 @@ aria-label="تواصل معنا عبر واتساب">
     orderModal.addEventListener('click', (e) => {
         if (e.target === orderModal) closeOrderModal();
     });
-
     function submitOrder(event) {
         event.preventDefault();
         const name = document.getElementById('order-name').value;
@@ -1282,7 +1392,128 @@ aria-label="تواصل معنا عبر واتساب">
         window.open(`https://wa.me/201080118088?text=${encodeURIComponent(message)}`, '_blank');
         closeOrderModal();
     }
-
+    // ===== كتالوج المنتجات =====
+    const WHATSAPP_NUMBER = '201080118088';
+    // كل قسم من كتالوج "شغلنا" مربوط بفئة هنا؛ الضغط على أي قسم يفتح
+    // صفحة الكتالوج الكاملة مفلترة على منتجات هذه الفئة تحديدًا.
+    const productsList = [
+        // ===== لافتات =====
+        { category: 'لافتات', name: 'بانر فينيل دعائي مقاس كبير', desc: 'طباعة UV عالية الدقة، ألوان ثابتة ومقاومة للعوامل الجوية، مناسب للمحلات والمعارض.', price: 'يبدأ من 150 جنيه', img: 'https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?w=500&q=80' },
+        { category: 'لافتات', name: 'لافتة محل تجاري إضاءة LED', desc: 'لافتات أكريليك أو ستانلس مع إضاءة LED داخلية، تصميم يبرز واجهة محلك.', price: 'حسب المقاس والتصميم', img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80' },
+        { category: 'لافتات', name: 'رول أب Roll-Up دعائي', desc: 'طباعة عالية الجودة على قماش أو فينيل مع حامل معدني قابل للطي، مثالي للمعارض.', price: 'يبدأ من 350 جنيه', img: 'https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&q=80' },
+        { category: 'لافتات', name: 'استيكر واجهات ومحلات', desc: 'استيكر فينيل ملون أو شفاف يلصق على الزجاج والواجهات بجودة طباعة عالية.', price: 'يبدأ من 80 جنيه / م²', img: 'https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?w=500&q=80' },
+        // ===== حفر ليزر =====
+        { category: 'حفر ليزر', name: 'زجاجات حرارية بحفر ليزر', desc: 'حفر ليزر دقيق على زجاجات حرارية فاخرة، تصميم شعارك أو اسمك بدقة عالية.', price: 'يبدأ من 120 جنيه', img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=80' },
+        { category: 'حفر ليزر', name: 'أقلام معدنية محفورة بالليزر', desc: 'أقلام فاخرة مع حفر اسم أو شعار الشركة، هدية أنيقة للعملاء والموظفين.', price: 'يبدأ من 45 جنيه', img: 'https://images.unsplash.com/photo-1583485088034-697b5bc36b7a?w=500&q=80' },
+        { category: 'حفر ليزر', name: 'ميداليات تكريم محفورة', desc: 'ميداليات معدنية بحفر ليزر دقيق للفعاليات والمسابقات وتكريم الموظفين.', price: 'يبدأ من 90 جنيه', img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&q=80' },
+        // ===== دروع =====
+        { category: 'دروع', name: 'درع كريستال إهداء فاخر', desc: 'حفر ليزر دقيق على كريستال أصلي، تصميم وتخصيص كامل حسب الطلب.', price: 'يبدأ من 250 جنيه', img: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500&q=80' },
+        { category: 'دروع', name: 'درع أكريليك ملون بالطباعة UV', desc: 'درع أكريليك بطباعة UV ملونة عالية الوضوح، مناسب لتكريم المناسبات.', price: 'يبدأ من 150 جنيه', img: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=500&q=80' },
+        { category: 'دروع', name: 'درع معدني فاخر بقاعدة خشبية', desc: 'خامة معدنية مع قاعدة خشبية أنيقة، مناسب للتكريمات الرسمية والمؤتمرات.', price: 'يبدأ من 220 جنيه', img: 'https://images.unsplash.com/photo-1567696911980-2eed69011611?w=500&q=80' },
+        // ===== هدايا =====
+        { category: 'هدايا', name: 'مج سيراميك مطبوع بالشعار', desc: 'طباعة UV DTF عالية الجودة تتحمل الغسيل، مثالية كهدايا شركات ومناسبات.', price: 'يبدأ من 60 جنيه', img: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&q=80' },
+        { category: 'هدايا', name: 'فلاشة USB مطبوعة بالشعار', desc: 'فلاشات تخزين بسعات متعددة مع طباعة شعار الشركة، هدية عملية للعملاء.', price: 'يبدأ من 100 جنيه', img: 'https://images.unsplash.com/photo-1618410320928-25228d811631?w=500&q=80' },
+        { category: 'هدايا', name: 'شنطة قماش دعائية (Tote Bag)', desc: 'شنط قماش صديقة للبيئة مع طباعة الشعار، مناسبة كهدايا وحملات ترويجية.', price: 'يبدأ من 40 جنيه', img: 'https://images.unsplash.com/photo-1591561954557-26941169b49e?w=500&q=80' },
+        // ===== كروت =====
+        { category: 'كروت', name: 'كروت شخصية بريميوم', desc: 'ورق فاخر مع خامات متنوعة (لامع/مطفي/UV)، تصميم احترافي يعكس هوية علامتك.', price: 'يبدأ من 90 جنيه / 100 كارت', img: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=500&q=80' },
+        { category: 'كروت', name: 'كروت أعمال بحواف ذهبية', desc: 'تشطيب فاخر بحواف ذهبية أو فضية (Foil)، مظهر راقٍ يميزك عن المنافسين.', price: 'يبدأ من 140 جنيه / 100 كارت', img: 'https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=500&q=80' },
+        // ===== أكريليك =====
+        { category: 'أكريليك', name: 'لوحة أكريليك مجسمة للمكاتب', desc: 'تشكيل أكريليك احترافي بإضاءة اختيارية، مناسبة للوجهات ولوحات الاستقبال.', price: 'حسب المقاس والتصميم', img: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=500&q=80' },
+        { category: 'أكريليك', name: 'ستاند أكريليك لعرض المنتجات', desc: 'ستاندات أكريليك شفافة أو ملونة لعرض المنتجات في المعارض والمحلات.', price: 'يبدأ من 130 جنيه', img: 'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=500&q=80' },
+        // ===== خشب =====
+        { category: 'خشب', name: 'درع خشب محفور ليزر', desc: 'خشب طبيعي فاخر مع حفر ليزر دقيق للنصوص والشعارات، تشطيب أنيق.', price: 'يبدأ من 180 جنيه', img: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=500&q=80' },
+        { category: 'خشب', name: 'لوحة خشبية مزخرفة للمكاتب', desc: 'لوحات خشب طبيعي بنقش وحفر مخصص، مثالية كديكور مكتبي أو هدية تذكارية.', price: 'يبدأ من 200 جنيه', img: 'https://images.unsplash.com/photo-1622428051717-dcd8412959de?w=500&q=80' },
+        // ===== هوية =====
+        { category: 'هوية', name: 'باكدج هوية شركة متكاملة', desc: 'تصميم لوجو، كروت شخصية، أوراق رسمية، وقوالب سوشيال ميديا بهوية موحدة.', price: 'حسب حجم الباكدج', img: 'https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=500&q=80' },
+        { category: 'هوية', name: 'دليل هوية بصرية (Brand Guide)', desc: 'دليل متكامل لألوان وخطوط وأسلوب استخدام الشعار لضمان اتساق هويتك بصريًا.', price: 'حسب التفاصيل', img: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=500&q=80' }
+    ];
+    // ترتيب الفئات كما تظهر في شرائح الفلترة أعلى الكتالوج
+    const productCategories = ['لافتات', 'حفر ليزر', 'دروع', 'هدايا', 'كروت', 'أكريليك', 'خشب', 'هوية'];
+    function renderProductFilters(activeCategory) {
+        const filtersWrap = document.getElementById('products-modal-filters');
+        if (!filtersWrap) return;
+        const chips = [`<button class="cat-filter-chip${!activeCategory ? ' active' : ''}" onclick="openProductsModal()">الكل</button>`]
+            .concat(productCategories.map(cat =>
+                `<button class="cat-filter-chip${activeCategory === cat ? ' active' : ''}" onclick="openProductsModal('${cat}')">${cat}</button>`
+            ));
+        filtersWrap.innerHTML = chips.join('');
+    }
+    function renderProducts(category) {
+        const grid = document.getElementById('products-grid');
+        const titleEl = document.getElementById('products-modal-title');
+        const subtitleEl = document.getElementById('products-modal-subtitle');
+        if (!grid) return;
+        const list = category ? productsList.filter(p => p.category === category) : productsList;
+        if (titleEl) titleEl.textContent = category ? `منتجات: ${category}` : 'منتجاتنا';
+        if (subtitleEl) subtitleEl.textContent = category
+            ? `${list.length} منتج في هذا القسم — اطلب مباشرة عبر واتساب`
+            : 'اختر المنتج واطلبه مباشرة عبر واتساب';
+        grid.innerHTML = list.map(p => {
+            const globalIndex = productsList.indexOf(p);
+            return `
+            <div class="product-card reveal visible">
+                <div class="product-img-wrap" data-idx="${globalIndex}">
+                    <img src="${p.img}" alt="${p.name}" loading="lazy" />
+                    <span class="product-price-badge">${p.price}</span>
+                </div>
+                <div class="product-body">
+                    <h4 class="font-bold text-darkPrimary text-base leading-snug">${p.name}</h4>
+                    <p class="text-gray-500 text-xs leading-relaxed flex-1">${p.desc}</p>
+                    <button class="product-order-btn" onclick="orderProduct(${globalIndex})">
+                        <i class="fab fa-whatsapp text-sm"></i> اطلب الآن
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+        renderProductFilters(category);
+    }
+    // فتح صورة المنتج في وضع ملء الشاشة عند الضغط عليها (تفويض الحدث لأن الكروت تُعاد رسمتها ديناميكيًا)
+    (function initProductLightbox() {
+        const grid = document.getElementById('products-grid');
+        if (!grid) return;
+        grid.addEventListener('click', (e) => {
+            const wrap = e.target.closest('.product-img-wrap');
+            if (!wrap) return;
+            const idx = parseInt(wrap.dataset.idx, 10);
+            const product = productsList[idx];
+            if (!product) return;
+            openLightbox(product.img, product.name, product.category);
+        });
+    })();
+    function orderProduct(index) {
+        const product = productsList[index];
+        if (!product) return;
+        const message = `مرحبًا، أريد طلب منتج: ${product.name}.`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+    }
+    const productsModal = document.getElementById('products-modal');
+    const productsModalContent = document.getElementById('products-modal-content');
+    const productsGridScroll = () => document.querySelector('#products-modal .overflow-y-auto');
+    function openProductsModal(category) {
+        renderProducts(category);
+        const scrollArea = productsGridScroll();
+        if (scrollArea) scrollArea.scrollTop = 0;
+        productsModal.classList.add('flex');
+        setTimeout(() => {
+            productsModalContent.classList.remove('scale-95', 'opacity-0');
+            productsModalContent.classList.add('scale-100', 'opacity-100');
+        }, 50);
+        document.body.style.overflow = 'hidden';
+    }
+    function closeProductsModal() {
+        productsModalContent.classList.remove('scale-100', 'opacity-100');
+        productsModalContent.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            productsModal.classList.remove('flex');
+        }, 300);
+        document.body.style.overflow = '';
+    }
+    productsModal.addEventListener('click', (e) => {
+        if (e.target === productsModal) closeProductsModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && productsModal.classList.contains('flex')) closeProductsModal();
+    });
     function handleFooterSubmit(event) {
         event.preventDefault();
         const phoneInput = document.getElementById('footer-phone');
@@ -1291,7 +1522,6 @@ aria-label="تواصل معنا عبر واتساب">
         window.open(`https://wa.me/201080118088?text=${encodeURIComponent(message)}`, '_blank');
         phoneInput.value = '';
     }
-
     // ===== سكرول ريفيل =====
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
@@ -1303,7 +1533,6 @@ aria-label="تواصل معنا عبر واتساب">
         });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(el => revealObserver.observe(el));
-
     // ===== تحديد اليوم الحالي في مواعيد العمل =====
     const todayWD = new Date().getDay(); // 0=Sun..6=Sat
     document.querySelectorAll('.hours-row').forEach(row => {
@@ -1311,7 +1540,57 @@ aria-label="تواصل معنا عبر واتساب">
             row.classList.add('today-highlight');
         }
     });
+    // ===== محرك موحّد للأشرطة المتحركة (الهيدر + شريط التقنيات): حركة مستمرة 100% بدون أي توقف أو فراغ =====
+    function initSeamlessTicker(wrapSelector, trackSelector, speed) {
+        const wrap = document.querySelector(wrapSelector);
+        const track = wrap ? wrap.querySelector(trackSelector) : null;
+        if (!wrap || !track) return;
+        const groups = track.querySelectorAll(':scope > *');
+        if (groups.length < 2) return;
 
+        // احترام تفضيل تقليل الحركة في نظام المستخدم فقط - غير ذلك الحركة مستمرة دائمًا
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        let groupWidth = groups[0].getBoundingClientRect().width;
+        let pos = 0;
+        let lastTime = null;
+
+        function recalc() {
+            const w = groups[0].getBoundingClientRect().width;
+            if (w > 0) groupWidth = w;
+        }
+        // إعادة حساب العرض عند تغيير حجم الشاشة، وبعد تحميل الخطوط/الصور بالكامل
+        // حتى لا تحدث قفزة أو فراغ بسبب تغيّر عرض المحتوى لاحقًا
+        window.addEventListener('resize', recalc);
+        window.addEventListener('load', recalc);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(recalc);
+        }
+        if (window.ResizeObserver) {
+            new ResizeObserver(recalc).observe(groups[0]);
+        }
+
+        function tick(time) {
+            if (lastTime === null) lastTime = time;
+            const delta = (time - lastTime) / 1000;
+            lastTime = time;
+
+            if (groupWidth > 0) {
+                pos -= speed * delta;
+                // بمجرد أن تتحرك مسافة عرض مجموعة واحدة كاملة، نعيد الموضع
+                // بفارق دقيق تمامًا بدون أي قفزة أو فراغ مرئي - وبدون أي توقف مطلقًا
+                if (pos <= -groupWidth) {
+                    pos += groupWidth;
+                }
+                track.style.transform = `translateX(${pos}px)`;
+            }
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    }
+
+    initSeamlessTicker('.topbar-ticker-wrap', '.topbar-ticker-track', 45);
+    initSeamlessTicker('.tech-ticker-wrap', '.tech-ticker-track', 32);
     // ===== تصغير النافبار عند السكرول =====
     const header = document.getElementById('main-header');
     window.addEventListener('scroll', () => {
